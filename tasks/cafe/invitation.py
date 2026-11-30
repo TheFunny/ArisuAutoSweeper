@@ -89,7 +89,7 @@ class Invitation:
         self.current_names = []
         for name_ in names:
             name: str = name_.ocr_text.replace(' ', '')
-            if name.isdigit():
+            if name[0].isdigit():
                 continue
             if name.startswith('('):
                 if not self.current_names:
