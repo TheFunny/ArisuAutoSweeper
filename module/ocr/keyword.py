@@ -34,6 +34,10 @@ class Keyword:
         return self.cn
 
     @cached_property
+    def zht(self) -> str:
+        return self.cht
+
+    @cached_property
     def cn_parsed(self) -> str:
         return parse_name(self.cn)
 
@@ -88,7 +92,7 @@ class Keyword:
                         return [self.jp_parsed]
                     else:
                         return [self.jp]
-                case 'cht':
+                case 'cht' | 'zht':
                     if ignore_punctuation:
                         return [self.cht_parsed]
                     else:

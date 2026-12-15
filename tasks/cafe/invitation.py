@@ -14,10 +14,9 @@ from tasks.cafe.assets.assets_cafe import *
 
 
 class InvitationOcr(Ocr):
-    def after_process(self, result):
-        result = super().after_process(result)
-        result = result.replace('モI', 'モエ')
-        return result
+    OCR_REPLACE = {
+        'jp': [('モI', 'モエ')],
+    }
 
 
 class InvitationStatus(Enum):
